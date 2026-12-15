@@ -6,6 +6,10 @@ Port Cleaner Pro is a native WinForms utility for developers and IT staff. It re
 
 [Download v2.3.0](https://github.com/najeebulhussan/port-cleaner-pro/releases/tag/v2.3.0) · [User guide](docs/USER-GUIDE.md) · [Technical guide](docs/TECHNICAL.md) · [MIT license](LICENSE)
 
+![Port Cleaner Pro with one demo app selected across TCP ports 3000 and 5173](docs/images/review-endpoints.png)
+
+*The real Windows interface, populated with fictional example data.*
+
 ## Quick start
 
 1. Extract the release ZIP. Launch **Port Cleaner Pro.exe** from the extracted folder. No installer is needed. This release is unsigned; if Windows warns you, verify the source and SHA-256 or build it yourself.

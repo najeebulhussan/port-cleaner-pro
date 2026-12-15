@@ -1,11 +1,24 @@
 # User guide
 
-## A local server says “port already in use”
+## Walkthrough: Port 3000 is already in use
 
-1. Type the exact port in **Find** and choose TCP or UDP if known. Check each returned address and PID. An IPv4 and IPv6 pair may belong to the same process.
-2. Select the row. Check the application label, actual executable, path and PID. A generic process such as Node may be hosting one of several applications. If the project label is unresolved, verify it in the application that started the server rather than guessing.
-3. Prefer the app’s normal exit or stop command. Refresh to confirm the binding disappeared.
-4. Use **Review stop** only if the app cannot close normally and you accept the risk of losing unsaved work.
+### 1. Find and verify the owner
+
+Type **3000** in **Find**, then select a matching row. In this example, both rows belong to **Demo Web App**, running as **node.exe**, PID **9101**. The two loopback addresses (`::1` for IPv6 and `127.0.0.1` for IPv4) are two bindings, not two separate apps. The details pane shows the executable path and, when available, how Port Cleaner identified the project.
+
+![Search for port 3000: two TCP rows show the same fictional Node process](images/find-port.png)
+
+### 2. See what else would be affected
+
+Click **Select app endpoints**. The app clears the filter and highlights every binding for PID 9101. The demo process also owns **TCP 5173** on `0.0.0.0`, so stopping it would affect both ports. If you only meant to free 3000 and still need 5173, leave the process running and reconfigure the app instead.
+
+![Three highlighted bindings reveal that the same demo process owns another port](images/review-endpoints.png)
+
+### 3. Close normally, or review a forced stop
+
+Close the app from its own terminal or window first, then click **Refresh**. If that is not an option, click **Review stop**, read the process list and affected ports, and confirm only if you are willing to end the entire process. **No** is the default. Afterward, refresh and check whether another process has taken the port.
+
+The screenshots use only fictional apps, PIDs and paths. No actual PC scan was captured.
 
 ## Filters and multi-selection
 
