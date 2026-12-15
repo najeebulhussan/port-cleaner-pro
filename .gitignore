@@ -1,0 +1,8 @@
+*.exe
+*.pdb
+*.zip
+*.csv
+*.log
+TEST-RESULT.txt
+dist/
+.vs/
